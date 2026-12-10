@@ -1,0 +1,3 @@
+Coloque aqui as fotos reais (ex.: hero.jpg, veterinaria.jpg, banho-tosa.jpg)
+e informe os caminhos em src/config/site.ts -> images.
+Ex.: hero: "/fotos/hero.jpg"

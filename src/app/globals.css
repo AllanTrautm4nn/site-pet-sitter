@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta dos panfletos: azul-marinho e laranja do logotipo sobre fundo claro azulado. */
+  --color-cream: #f6f9fc;
+  --color-beige: #fff3e6;
+  --color-sand: #ffe2c2;
+
+  --color-mist-50: #f1f6fa;
+  --color-mist-100: #e3edf5;
+  --color-mist-200: #c9dbea;
+  --color-mist-300: #9fbdd6;
+  --color-mist-400: #6f98b8;
+  --color-mist-500: #4a7899;
+  --color-mist-600: #355e7d;
+  --color-mist-700: #284a63;
+
+  --color-navy-50: #eaf2f8;
+  --color-navy-100: #cfe0ec;
+  --color-navy-500: #155a85;
+  --color-navy-600: #0e4a72;
+  --color-navy-700: #0b3b5b;
+  --color-navy-900: #082a40;
+
+  --color-coral-100: #ffe9d2;
+  --color-coral-400: #f7a24a;
+  --color-coral-500: #f28a1e;
+  --color-coral-600: #a85006;
+
+  --color-whats: #15803d;
+  --color-whats-dark: #116632;
+
+  --color-ink: #1f2a30;
+  --color-muted: #55636b;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+
+  --radius-4xl: 2rem;
+  --shadow-soft: 0 1px 2px rgb(8 42 61 / 0.04), 0 8px 24px -8px rgb(8 42 61 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(8 42 61 / 0.05), 0 18px 40px -12px rgb(8 42 61 / 0.22);
+
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-mist-200);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-coral-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Revelação suave ao rolar */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    translate 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Textura de pegadas sutil para fundos */
+.bg-paws {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%230e4a72' fill-opacity='0.05'%3E%3Cellipse cx='30' cy='38' rx='9' ry='11'/%3E%3Cellipse cx='16' cy='24' rx='4' ry='5'/%3E%3Cellipse cx='26' cy='16' rx='4' ry='5'/%3E%3Cellipse cx='37' cy='16' rx='4' ry='5'/%3E%3Cellipse cx='46' cy='24' rx='4' ry='5'/%3E%3Cellipse cx='90' cy='98' rx='9' ry='11'/%3E%3Cellipse cx='76' cy='84' rx='4' ry='5'/%3E%3Cellipse cx='86' cy='76' rx='4' ry='5'/%3E%3Cellipse cx='97' cy='76' rx='4' ry='5'/%3E%3Cellipse cx='106' cy='84' rx='4' ry='5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Cursor de pegada (marrom escuro) em todos os cards (classe .paw-card) */
+.paw-card,
+.paw-card * {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 64 64'%3E%3Cg fill='%234a2c17' stroke='%23ffffff' stroke-width='4'%3E%3Cellipse cx='32' cy='42' rx='13' ry='11'/%3E%3Cellipse cx='14' cy='27' rx='6' ry='7.5'/%3E%3Cellipse cx='25' cy='15' rx='6' ry='7.5'/%3E%3Cellipse cx='39' cy='15' rx='6' ry='7.5'/%3E%3Cellipse cx='50' cy='27' rx='6' ry='7.5'/%3E%3C/g%3E%3C/svg%3E")
+      16 16,
+    pointer;
+}
+/* Campos de texto mantêm o cursor de digitação */
+.paw-card :is(input:not([type="radio"], [type="checkbox"], [type="range"]), textarea) {
+  cursor: text;
+}
+
+/* Pegadas da trilha: aparecem e vão se apagando.
+   Fica fora do bloco "reduzir movimento" de propósito: é só um fade no lugar. */
+.paw-print {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  translate: -50% -50%;
+  rotate: var(--paw-rot, 0deg);
+  animation: paw-fade 1.2s ease-out forwards !important;
+  animation-iteration-count: 1 !important;
+}
+.paw-print svg {
+  display: block;
+}
+@keyframes paw-fade {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
