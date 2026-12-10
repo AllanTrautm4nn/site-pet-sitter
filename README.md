@@ -1,97 +1,99 @@
-# Site Pet Sitter · Dra. Ellen Ernica
+# Pet Sitter · Veterinary & Grooming Website
 
-Site institucional com agendamento online e finalização pelo WhatsApp.
-Feito com **Next.js 16 + TypeScript + Tailwind CSS 4 + Lucide Icons**.
+**English** · [Português](README.pt-BR.md)
 
-## Como rodar no seu computador
+A responsive, conversion-focused website for a home-visit veterinarian, with an online booking flow that hands off to WhatsApp, a live "open now / on call" clock, grooming price simulator and Táxi Dog fee calculator.
 
-Pré-requisito: [Node.js 20 ou superior](https://nodejs.org/) instalado.
+**Live demo:** https://nimble-meerkat-0934dc.netlify.app
 
-```bash
-npm install        # instala as dependências (só na primeira vez)
-npm run dev        # abre em http://localhost:3000 com recarregamento automático
-```
+> **Demo project.** Built as a proposal for a real client. Some content is placeholder data (professional license number, city, testimonials, some prices) and is marked `DEMONSTRAÇÃO` in the config files.
 
-Para gerar a versão final (estática, pronta para hospedar):
+![Home page on desktop](docs/home-desktop.jpg)
 
-```bash
-npm run build      # gera a pasta out/
-npm start          # serve a pasta out/ em http://localhost:3000
-```
+<p align="center">
+  <img src="docs/booking-desktop.jpg" alt="Booking flow with live summary" width="68%">
+  &nbsp;
+  <img src="docs/home-mobile.jpg" alt="Home page on mobile" width="24%">
+</p>
 
-A pasta `out/` pode ser enviada para qualquer hospedagem de arquivos estáticos
-(Vercel, Netlify, Hostinger, Locaweb, GitHub Pages...).
+## Features
 
-## Onde editar as informações
+- **4-step booking wizard:** service, date and time, tutor and pet details, review. Required fields are validated per step. The address is only required for home visits or Táxi Dog.
+- **WhatsApp hand-off:** builds a formatted message and opens `wa.me`. The page makes clear the slot is only confirmed when the team replies. No data is stored.
+- **Configurable calendar:** per-service weekdays, hours, slot interval, minimum notice, booking window, holidays and blocked dates. Past dates are disabled using the business time zone (`America/Campo_Grande`).
+- **Live hours panel:** shows business hours, after-hours on-call or 24h on-call (Sundays and holidays) in real time.
+- **Grooming:** prices by pet size, add-ons, packages and a Táxi Dog fee estimate by distance.
+- **Responsive and accessible:** checked at 360, 768 and 1440 px. Semantic HTML, keyboard focus styles, `aria-live` updates, `prefers-reduced-motion` support.
+- **SEO:** per-page metadata, Open Graph image, `sitemap.xml`, `robots.txt` and `VeterinaryCare` JSON-LD.
+- **Details:** scroll reveal animations and a fading paw-print cursor trail on cards (mouse only).
 
-| O que | Arquivo |
+## Tech stack
+
+| Area | Tools |
 | --- | --- |
-| Nome, **número do WhatsApp**, Instagram, endereço/região, horários de funcionamento, **feriados**, fotos, domínio (`url`), crédito do desenvolvedor no rodapé | `src/config/site.ts` |
-| Serviços agendáveis, lista completa de serviços/exames/testes rápidos, **dias/horários de agendamento por serviço**, duração, intervalo, outras datas bloqueadas (férias, folgas) | `src/config/services.ts` |
-| Banho e tosa: **preços por porte**, adicionais, tipos de tosa, pacotes, **taxas do Táxi Dog** (ou `showPrices = false` para esconder valores) | `src/config/grooming.ts` |
-| Dados da veterinária (CRMV, formação...), diferenciais, depoimentos e dúvidas frequentes | `src/config/content.ts` |
-| Cores e fontes | `src/app/globals.css` |
-| Logotipos | `public/brand/` |
-| Imagem ao compartilhar o link (WhatsApp/redes, 1200×630) | `public/og-image.jpg` |
-| Trilha de pegadas ao passar o mouse nos cards | `src/components/ui/PawTrail.tsx` (cards com a classe `paw-card`) |
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS 4 (`@theme` design tokens), Lucide icons, `next/font` |
+| Testing | Vitest (unit), Playwright (end-to-end smoke tests) |
+| Quality | ESLint, `npm audit` (0 vulnerabilities) |
+| Hosting | Static export on Netlify, with security headers |
 
-> Procure por **DEMONSTRAÇÃO**, **PREENCHER** e **CONFERIR** nesses arquivos: são os campos que ainda precisam de dados reais ou revisão (os preços foram lidos de um vídeo de referência).
+## Technical decisions
 
-### Fotos
-Coloque as fotos em `public/fotos/` e informe o caminho em `siteConfig.images`
-(ex.: `hero: "/fotos/hero.jpg"`). Enquanto não houver foto, o site usa a arte do logotipo.
+- **Static export (`output: "export"`).** The site needs no server, so it is fast, cheap to host and has a minimal attack surface. Moving to a backend later only means removing that option.
+- **WhatsApp instead of a booking backend.** The client already works through WhatsApp. The booking flow organizes the request and the team confirms it, without accounts or a database. An `AvailabilityProvider` interface in `src/lib/availability.ts` is ready to plug in real availability later.
+- **Single source of business data.** Phone number, hours, services, prices and texts live in `src/config/`, so content changes never touch components.
+- **Security headers** (`public/_headers`): HSTS, a strict Content-Security-Policy (no third-party scripts), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy` and `Permissions-Policy`.
+- **Tests that cover the business rules:** time slot generation, date limits, holidays, form validation and the exact WhatsApp message. The e2e test covers navigation, the mobile menu, full booking flows and horizontal overflow on three screen sizes.
 
-## Como funciona o agendamento
+## Getting started
 
-1. O cliente escolhe o serviço (ou chega com ele pré-selecionado pelo botão "Agendar serviço").
-2. Escolhe a data (datas passadas, dias sem atendimento e feriados ficam bloqueados) e o horário.
-3. Informa tutor, pet, espécie, raça/idade (opcionais), endereço (obrigatório só na consulta domiciliar) e observações.
-4. Revisa e clica em **Finalizar agendamento pelo WhatsApp**: abre o `wa.me` com a mensagem pronta.
-
-O agendamento **não** é confirmado automaticamente; o site deixa claro que a confirmação é feita pela equipe no WhatsApp.
-
-Os horários exibidos vêm da configuração (não há agenda real ainda). Para ligar a um banco de dados
-ou painel administrativo no futuro, implemente a interface `AvailabilityProvider` em
-`src/lib/availability.ts` (função `getBookedTimes`) e os horários ocupados passam a aparecer como indisponíveis.
-Nesse momento, remova `output: "export"` de `next.config.ts` para habilitar rotas de API.
-
-## Testes
+Requires [Node.js 20+](https://nodejs.org/).
 
 ```bash
-npm test           # testes unitários: validação, mensagem do WhatsApp e regras de horários
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # generates the static site in out/
+npm start          # serves out/ on http://localhost:3000
 ```
 
-Teste ponta a ponta (navegação, validação do formulário, mensagem do WhatsApp e responsividade em celular/tablet/desktop):
+## Tests
+
+```bash
+npm test           # unit tests (Vitest)
+npm run lint
+```
+
+End-to-end smoke test (with the built site running via `npm start`):
 
 ```bash
 npm i -D playwright && npx playwright install chromium
-npm run build && npm start          # em um terminal
-BASE_URL=http://localhost:3000 npm run test:e2e   # em outro (Linux/macOS)
+BASE_URL=http://localhost:3000 npm run test:e2e
 ```
 
-No Windows (PowerShell): `$env:BASE_URL="http://localhost:3000"; npm run test:e2e`
+On Windows PowerShell: `$env:BASE_URL="http://localhost:3000"; npm run test:e2e`
 
-## Estrutura
+## Configuration
+
+| What | File |
+| --- | --- |
+| Name, WhatsApp number, Instagram, hours, holidays, domain, footer credit | `src/config/site.ts` |
+| Services, booking schedule per service, blocked dates | `src/config/services.ts` |
+| Grooming prices, add-ons, Táxi Dog fees | `src/config/grooming.ts` |
+| Vet profile, FAQ, testimonials | `src/config/content.ts` |
+| Colors and fonts | `src/app/globals.css` |
+
+## Project structure
 
 ```
 src/
-  app/                 páginas: início, serviços, banho e tosa, sobre, agendar, contato (+ SEO)
-  components/
-    layout/            cabeçalho, rodapé, botão flutuante do WhatsApp
-    sections/          seções reutilizáveis (hero, serviços, veterinária, depoimentos, contato...)
-    booking/           formulário de agendamento e calendário
-    ui/                botões, ícones, títulos
-  config/              ← informações do negócio (edite aqui)
-  lib/                 regras de horários, validação e geração da mensagem
-tests/                 testes unitários e ponta a ponta
+  app/          pages: home, services, grooming, about, booking, contact (+ SEO)
+  components/   layout, page sections, booking wizard, UI primitives
+  config/       business data (edit here)
+  lib/          scheduling rules, validation, pricing, WhatsApp message
+tests/          unit and end-to-end tests
+public/         images, brand assets, _headers
 ```
 
-## Segurança e hospedagem (Netlify)
+## Author
 
-- `netlify.toml`: o Netlify roda `npm run build` e publica a pasta `out/`.
-- `public/_headers`: cabeçalhos de segurança (HTTPS obrigatório, proteção contra
-  o site ser aberto dentro de outro site, CSP etc.). Se um dia incluir Google
-  Analytics, Meta Pixel ou mapa incorporado, libere os domínios deles na linha
-  `Content-Security-Policy`, senão eles serão bloqueados.
-- O formulário de agendamento não salva nada: os dados vão só na mensagem do WhatsApp.
-- Nunca coloque senhas ou chaves de API no código: o que está em `src/` fica visível no navegador.
+Developed by **ValimTech Soluções em Informática** · [@AllanTrautm4nn](https://github.com/AllanTrautm4nn)
