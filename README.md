@@ -4,9 +4,7 @@
 
 A responsive, conversion-focused website for a home-visit veterinarian, with an online booking flow that hands off to WhatsApp, a live "open now / on call" clock, grooming price simulator and Táxi Dog fee calculator.
 
-**Live demo:** https://nimble-meerkat-0934dc.netlify.app
-
-> **Demo project.** Built as a proposal for a real client. Some content is placeholder data (professional license number, city, testimonials, some prices) and is marked `DEMONSTRAÇÃO` in the config files.
+**Live site:** https://nimble-meerkat-0934dc.netlify.app
 
 ![Home page on desktop](docs/home-desktop.jpg)
 

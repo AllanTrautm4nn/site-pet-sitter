@@ -4,9 +4,7 @@
 
 Site responsivo e focado em conversão para uma médica veterinária com atendimento domiciliar. Tem agendamento online finalizado pelo WhatsApp, relógio "aberto agora / plantão" em tempo real, simulador de preços de banho e tosa e cálculo da taxa do Táxi Dog.
 
-**Demonstração:** https://nimble-meerkat-0934dc.netlify.app
-
-> **Projeto demonstrativo.** Feito como proposta para um cliente real. Parte do conteúdo é fictícia (registro profissional, cidade, depoimentos e alguns preços) e está marcada como `DEMONSTRAÇÃO` nos arquivos de configuração.
+**Site:** https://nimble-meerkat-0934dc.netlify.app
 
 ![Página inicial no computador](docs/home-desktop.jpg)
 
@@ -81,8 +79,6 @@ No Windows (PowerShell): `$env:BASE_URL="http://localhost:3000"; npm run test:e2
 | Preços de banho e tosa, adicionais, taxas do Táxi Dog | `src/config/grooming.ts` |
 | Perfil da veterinária, dúvidas frequentes, depoimentos | `src/config/content.ts` |
 | Cores e fontes | `src/app/globals.css` |
-
-Procure por `DEMONSTRAÇÃO`, `PREENCHER` e `CONFERIR` nesses arquivos para achar o que precisa de dados reais.
 
 ## Estrutura
 
